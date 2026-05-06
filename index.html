@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Стресс у подростков</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#f1f5f9;
+--card:#ffffff;
+--text:#111;
+--primary:#4a90e2;
+--soft:#e2e8f0;
+}
+
+.dark{
+--bg:#020617;
+--card:#0f172a;
+--text:#fff;
+--soft:#1e293b;
+}
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+font-family:'Inter',sans-serif;
+background:var(--bg);
+color:var(--text);
+transition:.3s;
+line-height:1.7;
+scroll-behavior:smooth;
+}
+
+header{
+background:linear-gradient(135deg,#4a90e2,#6fc3ff);
+color:#fff;
+text-align:center;
+padding:100px 20px;
+}
+
+header h1{
+font-size:46px;
+margin-bottom:10px;
+}
+
+header p{
+font-size:20px;
+}
+
+nav{
+position:sticky;
+top:0;
+z-index:10;
+background:rgba(0,0,0,.85);
+backdrop-filter:blur(10px);
+padding:15px;
+text-align:center;
+}
+
+nav a{
+color:#fff;
+margin:0 10px;
+text-decoration:none;
+font-weight:600;
+}
+
+nav a:hover{
+color:#6fc3ff;
+}
+
+section{
+max-width:1100px;
+margin:40px auto;
+padding:30px;
+background:var(--card);
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,.1);
+transition:.3s;
+}
+
+section:hover{
+transform:translateY(-4px);
+}
+
+h2{
+color:var(--primary);
+}
+
+.card{
+background:var(--soft);
+padding:15px;
+border-radius:12px;
+margin:12px 0;
+cursor:pointer;
+transition:.3s;
+}
+
+.card:hover{
+transform:scale(1.02);
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.card-content{
+max-height:0;
+overflow:hidden;
+transition:.4s;
+}
+
+.card.active .card-content{
+max-height:300px;
+margin-top:10px;
+}
+
+button{
+padding:10px 15px;
+border:none;
+border-radius:8px;
+background:var(--primary);
+color:#fff;
+cursor:pointer;
+font-weight:600;
+margin:5px;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+opacity:.9;
+}
+
+.progress{
+height:8px;
+background:#ddd;
+border-radius:10px;
+margin-bottom:15px;
+overflow:hidden;
+}
+
+.bar{
+height:100%;
+background:#22c55e;
+width:0%;
+transition:.3s;
+}
+
+#q{
+font-size:22px;
+font-weight:700;
+margin-bottom:15px;
+}
+
+#res{
+font-size:20px;
+font-weight:700;
+white-space:pre-line;
+}
+
+.fade{
+opacity:0;
+transform:translateY(30px);
+transition:.6s;
+}
+
+.fade.show{
+opacity:1;
+transform:translateY(0);
+}
+
+#topBtn{
+position:fixed;
+bottom:20px;
+right:20px;
+display:none;
+z-index:20;
+border-radius:50%;
+width:50px;
+height:50px;
+font-size:20px;
+}
+
+canvas{
+margin-top:20px;
+}
+
+footer{
+background:#000;
+color:#fff;
+text-align:center;
+padding:25px;
+}
+
+@media(max-width:700px){
+header h1{
+font-size:32px;
+}
+
+nav a{
+display:inline-block;
+margin:5px;
+}
+
+section{
+margin:20px 10px;
+padding:20px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Влияние стресса на подростков</h1>
+<p>Образовательный научный проект</p>
+<button id="themeBtn" onclick="toggleTheme()">🌙 Тема</button>
+</header>
+
+<nav>
+<a href="#about">О стрессе</a>
+<a href="#science">Наука</a>
+<a href="#causes">Причины</a>
+<a href="#effects">Последствия</a>
+<a href="#prevention">Профилактика</a>
+<a href="#quiz">Тест</a>
+</nav>
+
+<section id="about">
+<h2>Что такое стресс?</h2>
+<p>
+Стресс — это реакция организма на внешние и внутренние раздражители.
+Он помогает человеку быстро реагировать на трудные ситуации, но при длительном воздействии может вредить здоровью.
+</p>
+
+<p>
+В подростковом возрасте стресс проявляется особенно сильно, потому что организм активно развивается,
+меняется гормональный фон, формируется личность и повышается учебная нагрузка.
+</p>
+
+<div class="card" onclick="toggleCard(this)">
+<b>📌 Интересный факт</b>
+<div class="card-content">
+Кратковременный стресс может быть полезным: он помогает быстрее принимать решения и концентрироваться.
+</div>
+</div>
+
+<div class="card" onclick="toggleCard(this)">
+<b>📌 Еще факт</b>
+<div class="card-content">
+Подростки могут переживать стресс сильнее из-за активного развития нервной системы.
+</div>
+</div>
+</section>
+
+<section id="science">
+<h2>Научная основа</h2>
+<p>
+Согласно Гансу Селье, стресс проходит три стадии: тревога, сопротивление и истощение.
+Если стресс длится слишком долго, организм начинает уставать и хуже справляться с нагрузкой.
+</p>
+
+<div class="card" onclick="toggleCard(this)">
+<b>🧠 Как работает мозг</b>
+<div class="card-content">
+Кортизол влияет на гиппокамп — область мозга, связанную с памятью и обучением.
+</div>
+</div>
+
+<div class="card" onclick="toggleCard(this)">
+<b>⚡ Гормоны стресса</b>
+<div class="card-content">
+Адреналин ускоряет сердцебиение и реакцию организма, а кортизол помогает регулировать энергию.
+</div>
+</div>
+
+<canvas id="chart"></canvas>
+</section>
+
+<section id="causes">
+<h2>Причины стресса</h2>
+<p>
+Основные источники стресса у подростков — учеба, экзамены, отношения со сверстниками,
+конфликты в семье, нехватка сна и давление социальных сетей.
+</p>
+
+<div class="card" onclick="toggleCard(this)">
+<b>📱 Соцсети</b>
+<div class="card-content">
+Постоянное сравнение себя с другими в интернете может повышать тревожность.
+</div>
+</div>
+
+<div class="card" onclick="toggleCard(this)">
+<b>🎓 Учеба</b>
+<div class="card-content">
+Большое количество заданий и страх плохих оценок могут приводить к хроническому стрессу.
+</div>
+</div>
+</section>
+
+<section id="effects">
+<h2>Последствия</h2>
+<p>
+Стресс влияет как на физическое, так и на психическое здоровье подростков.
+Он может ухудшать сон, память, настроение, концентрацию и общее самочувствие.
+</p>
+
+<div class="card" onclick="toggleCard(this)">
+<b>💤 Сон</b>
+<div class="card-content">
+Стресс нарушает биологические ритмы и может вызывать бессонницу.
+</div>
+</div>
+
+<div class="card" onclick="toggleCard(this)">
+<b>❤️ Сердце</b>
+<div class="card-content">
+При хроническом стрессе повышается нагрузка на сердечно-сосудистую систему.
+</div>
+</div>
+<div class="card" onclick="toggleCard(this)">
+<b>💤 Нарушение сна</b>
+<div class="card-content">
+Стресс мешает заснуть и ухудшает качество сна, что приводит к постоянной усталости.
+</div>
+</div>
+
+<div class="card" onclick="toggleCard(this)">
+<b>🧠 Снижение концентрации</b>
+<div class="card-content">
+Подростку становится сложнее сосредоточиться на учебе и запоминать информацию.
+</div>
+</div>
+
+<div class="card" onclick="toggleCard(this)">
+<b>😟 Тревожность</b>
+<div class="card-content">
+Появляется постоянное чувство волнения, даже без явной причины.
+</div>
+</div>
+
+<div class="card" onclick="toggleCard(this)">
+<b>😠 Раздражительность</b>
+<div class="card-content">
+Человек быстрее злится и острее реагирует на обычные ситуации.
+</div>
+</div>
+
+<div class="card" onclick="toggleCard(this)">
+<b>🤕 Физическое ухудшение</b>
+<div class="card-content">
+Могут появляться головные боли, слабость и снижение иммунитета.
+</div>
+</div>
+
+<div class="card" onclick="toggleCard(this)">
+<b>📉 Снижение успеваемости</b>
+<div class="card-content">
+Из-за усталости и потери концентрации ухудшаются результаты в учебе.
+</div>
+</div>
+
+<div class="card" onclick="toggleCard(this)">
+<b>🙍 Социальная изоляция</b>
+<div class="card-content">
+Подросток может избегать общения и замыкаться в себе.
+</div>
+</div>
+
+</section>
+<section id="prevention">
+<h2>Профилактика стресса</h2>
+
+<p>
+Профилактика стресса играет важную роль в сохранении здоровья подростков.
+Использование простых методов помогает снизить эмоциональное напряжение и улучшить общее состояние.
+</p>
+
+<div class="card" onclick="toggleCard(this)">
+<b>🧘 Дыхательные упражнения</b>
+<div class="card-content">
+Глубокое и медленное дыхание помогает быстро успокоиться и снизить тревожность.
+</div>
+</div>
+
+<div class="card" onclick="toggleCard(this)">
+<b>🚶 Прогулки на свежем воздухе</b>
+<div class="card-content">
+Свежий воздух и движение помогают снизить уровень стресса и улучшить настроение.
+</div>
+</div>
+
+<div class="card" onclick="toggleCard(this)">
+<b>🏃 Физическая активность</b>
+<div class="card-content">
+Регулярный спорт помогает снять напряжение и укрепить нервную систему.
+</div>
+</div>
+
+<div class="card" onclick="toggleCard(this)">
+<b>🎧 Музыка и отдых</b>
+<div class="card-content">
+Спокойная музыка помогает расслабиться и отвлечься от негативных мыслей.
+</div>
+</div>
+
+<div class="card" onclick="toggleCard(this)">
+<b>📵 Ограничение соцсетей</b>
+<div class="card-content">
+Снижение времени в интернете уменьшает тревожность и давление со стороны общества.
+</div>
+</div>
+
+<div class="card" onclick="toggleCard(this)">
+<b>💬 Общение с близкими</b>
+<div class="card-content">
+Поддержка друзей и семьи помогает легче справляться со стрессом.
+</div>
+</div>
+
+<div class="card" onclick="toggleCard(this)">
+<b>😴 Полноценный сон</b>
+<div class="card-content">
+Сон помогает восстановить силы и улучшает эмоциональное состояние.
+</div>
+</div>
+
+<div class="card" onclick="toggleCard(this)">
+<b>🗓 Планирование времени</b>
+<div class="card-content">
+Грамотное распределение задач снижает перегрузку и стресс.
+</div>
+</div>
+
+</section>
+<section id="quiz">
+<h2>Тест: уровень стресса</h2>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<div id="q"></div>
+<div id="a"></div>
+<p id="res"></p>
+<button id="restartBtn" onclick="restartQuiz()" style="display:none;">Пройти заново</button>
+</section>
+
+<button id="topBtn" onclick="topFunction()">⬆</button>
+
+<footer>
+<p>© 2026 Проект о стрессе у подростков</p>
+<p>Автор и разработчик: Азизов Джаббар </p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+function toggleTheme(){
+document.body.classList.toggle("dark");
+
+const isDark=document.body.classList.contains("dark");
+localStorage.setItem("theme",isDark);
+
+document.getElementById("themeBtn").innerText=isDark ? "☀️ Тема" : "🌙 Тема";
+}
+
+if(localStorage.getItem("theme")==="true"){
+document.body.classList.add("dark");
+document.getElementById("themeBtn").innerText="☀️ Тема";
+}
+
+function toggleCard(card){
+card.classList.toggle("active");
+}
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+});
+});
+
+document.querySelectorAll("section").forEach(section=>{
+section.classList.add("fade");
+observer.observe(section);
+});
+
+window.onscroll=function(){
+document.getElementById("topBtn").style.display =
+window.scrollY>300 ? "block" : "none";
+};
+
+function topFunction(){
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+}
+
+const quiz=[
+"Часто чувствуешь усталость?",
+"Плохо спишь?",
+"Трудно сосредоточиться на учебе?",
+"Часто испытываешь тревогу?",
+"Быстро раздражаешься?",
+"Чувствуешь давление из-за учебы?",
+"Мало отдыхаешь?",
+"Пользуешься телефоном ночью?",
+"Бывают головные боли?",
+"Чувствуешь стресс почти каждый день?"
+];
+
+let i=0;
+let score=0;
+
+function load(){
+document.getElementById("q").innerText=quiz[i];
+
+document.getElementById("a").innerHTML=`
+<button onclick="next(2)">Да</button>
+<button onclick="next(1)">Иногда</button>
+<button onclick="next(0)">Нет</button>
+`;
+
+document.getElementById("bar").style.width=(i/quiz.length*100)+"%";
+}
+
+function next(val){
+score+=val;
+i++;
+
+if(i<quiz.length){
+load();
+}else{
+let text="";
+
+if(score>=15){
+text="Высокий стресс ⚠️\nРекомендуется больше отдыхать, уменьшить нагрузку и поговорить с родителями, учителем или психологом.";
+}
+else if(score>=8){
+text="Средний уровень стресса 🙂\nВажно соблюдать баланс между учебой, отдыхом и сном.";
+}
+else{
+text="Низкий уровень стресса 😎\nТы хорошо справляешься, продолжай заботиться о себе.";
+}
+
+document.getElementById("q").innerText="Тест завершен";
+document.getElementById("a").innerHTML="";
+document.getElementById("res").innerText=text;
+document.getElementById("bar").style.width="100%";
+document.getElementById("restartBtn").style.display="inline-block";
+}
+}
+
+function restartQuiz(){
+i=0;
+score=0;
+document.getElementById("res").innerText="";
+document.getElementById("restartBtn").style.display="none";
+load();
+}
+
+load();
+
+const ctx=document.getElementById("chart");
+
+new Chart(ctx,{
+type:"line",
+data:{
+labels:["Утро","Школа","Контрольная","Дом","Отдых","Сон"],
+datasets:[{
+label:"Пример изменения уровня стресса",
+data:[2,5,8,6,3,1],
+tension:0.4,
+fill:false
+}]
+},
+options:{
+responsive:true,
+plugins:{
+legend:{
+display:true
+}
+},
+scales:{
+y:{
+beginAtZero:true,
+max:10
+}
+}
+}
+});
+</script>
+
+</body>
+</html>
